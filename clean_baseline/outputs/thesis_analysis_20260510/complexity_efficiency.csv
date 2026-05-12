@@ -1,0 +1,8 @@
+﻿model,model_zh,family,mode,trainable_params,params_million,test_overall,improvement_vs_nn,improvement_per_million_params
+NN,多层感知机,MLP,classic,18836,0.018836,0.5473431572318077,0.0,0.0
+HetGFD,HetGFD (adapted),Recent Heterogeneous Diffusion,hetero_static,38999,0.038999,0.5109057039022445,0.03643745332956316,0.9343176319793627
+GeoHG,GeoHG (adapted),Recent Heterogeneous GNN,hetero_static,150548,0.150548,0.4896411500871181,0.05770200714468959,0.38327979876643725
+HTHGN,HTHGN (adapted),Recent Heterogeneous Temporal Hypergraph GNN,hetero_temporal_hypergraph,169268,0.169268,0.3090476140379906,0.23829554319381713,1.4078003118948479
+SEHTGNN,SE-HTGNN (adapted),Recent Heterogeneous Temporal GNN,hetero_temporal,215349,0.215349,0.3164907179772854,0.2308524392545223,1.0719921580992822
+HHGT,HHGT (adapted),Recent Heterogeneous Graph Transformer,hetero_static,310485,0.310485,0.505386459082365,0.041956698149442695,0.13513277018033945
+MARTHGNN,MART-HGNN (ours),Thesis Candidate Model,hetero_temporal_hypergraph,1059669,1.059669,0.2030991528183222,0.3442440044134855,0.32485993684205683

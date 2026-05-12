@@ -1,0 +1,119 @@
+{
+  "purpose": "Multi-seed stability and model complexity analysis for thesis reporting.",
+  "config": {
+    "seeds": [
+      "42",
+      "123",
+      "2026"
+    ],
+    "models": [
+      "NN",
+      "HTHGN",
+      "MARTHGNN"
+    ],
+    "complexity_models": [
+      "NN",
+      "GeoHG",
+      "HetGFD",
+      "SEHTGNN",
+      "HHGT",
+      "HTHGN",
+      "MARTHGNN"
+    ],
+    "task2_epochs": 50,
+    "task2_patience": 10,
+    "task2_mask_ratio": 0.3
+  },
+  "outputs": {
+    "task2_multiseed_summary": [
+      {
+        "model": "MARTHGNN",
+        "model_zh": "MART-HGNN (ours)",
+        "overall_mean": 0.24635616056621076,
+        "overall_std": 0.002482823200175934,
+        "morph_mean": 0.18611221959193547,
+        "morph_std": 0.0016753013771022651,
+        "poi_mean": 0.06024394097427527,
+        "poi_std": 0.0008077514717719233
+      },
+      {
+        "model": "HTHGN",
+        "model_zh": "HTHGN (adapted)",
+        "overall_mean": 0.3479985664288203,
+        "overall_std": 0.013161090068470124,
+        "morph_mean": 0.2717487255732219,
+        "morph_std": 0.012569934938385336,
+        "poi_mean": 0.07624984085559845,
+        "poi_std": 0.0015975107106946241
+      },
+      {
+        "model": "NN",
+        "model_zh": "多层感知机",
+        "overall_mean": 0.5578439322610697,
+        "overall_std": 0.009983463369818724,
+        "morph_mean": 0.4680739382902781,
+        "morph_std": 0.009003432923554362,
+        "poi_mean": 0.0897699939707915,
+        "poi_std": 0.002792407080962685
+      }
+    ],
+    "model_complexity": [
+      {
+        "model": "NN",
+        "model_zh": "多层感知机",
+        "family": "MLP",
+        "mode": "classic",
+        "trainable_params": 18836,
+        "params_million": 0.018836
+      },
+      {
+        "model": "HetGFD",
+        "model_zh": "HetGFD (adapted)",
+        "family": "Recent Heterogeneous Diffusion",
+        "mode": "hetero_static",
+        "trainable_params": 38999,
+        "params_million": 0.038999
+      },
+      {
+        "model": "GeoHG",
+        "model_zh": "GeoHG (adapted)",
+        "family": "Recent Heterogeneous GNN",
+        "mode": "hetero_static",
+        "trainable_params": 150548,
+        "params_million": 0.150548
+      },
+      {
+        "model": "HTHGN",
+        "model_zh": "HTHGN (adapted)",
+        "family": "Recent Heterogeneous Temporal Hypergraph GNN",
+        "mode": "hetero_temporal_hypergraph",
+        "trainable_params": 169268,
+        "params_million": 0.169268
+      },
+      {
+        "model": "SEHTGNN",
+        "model_zh": "SE-HTGNN (adapted)",
+        "family": "Recent Heterogeneous Temporal GNN",
+        "mode": "hetero_temporal",
+        "trainable_params": 215349,
+        "params_million": 0.215349
+      },
+      {
+        "model": "HHGT",
+        "model_zh": "HHGT (adapted)",
+        "family": "Recent Heterogeneous Graph Transformer",
+        "mode": "hetero_static",
+        "trainable_params": 310485,
+        "params_million": 0.310485
+      },
+      {
+        "model": "MARTHGNN",
+        "model_zh": "MART-HGNN (ours)",
+        "family": "Thesis Candidate Model",
+        "mode": "hetero_temporal_hypergraph",
+        "trainable_params": 1059669,
+        "params_million": 1.059669
+      }
+    ]
+  }
+}

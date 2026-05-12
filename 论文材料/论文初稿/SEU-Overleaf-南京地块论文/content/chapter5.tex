@@ -1,0 +1,87 @@
+\chapter{系统实现与可视化展示}
+\section{系统总体结构}
+
+除模型实验外，本文还实现了用于结果展示的 Streamlit 前端系统。系统整体由数据处理、模型训练、结果输出和可视化展示四个层次组成，呈"数据 → 训练 → 结果 → 展示"的递进关系。
+
+数据处理层（Data Layer）负责读取原始地块属性、POI 关联、地铁几何信息和道路几何信息，进行归一化、编码和特征拼接，构造节点特征矩阵和多类型边索引，并生成年度图快照。该层的核心代码位于 `clean\_baseline/baseline\_suite.py` 和 `clean\_baseline/nanjing\_hetero\_stgnn/data.py`，数据路径和字段常量集中管理于 `constants.py`。
+
+模型训练层（Training Layer）提供统一的模型训练和评估流程。所有模型共享相同的数据加载、批次划分、训练循环和评估逻辑，确保比较公平。训练层通过 `run\_all\_baselines.py` 提供命令行接口，支持灵活的参数配置（模型子集、训练轮数、early stopping patience、输出目录、图结构设置等）。模型定义集中存放于 `graph\_baselines.py` 和 `recent\_graph\_baselines.py`，核心模块在 `nanjing\_hetero\_stgnn/model.py` 中实现。
+
+结果输出层（Output Layer）每个实验运行结束后，自动在 `clean\_baseline/outputs/` 下生成带日期标识的结果目录。输出内容包括：任务一排行榜 CSV、任务二排行榜 CSV、年度指标 CSV、地块级预测值文件、以及 dashboard summary JSON。这些标准化的输出文件是前端展示的数据来源。
+
+前端展示层（Visualisation Layer）为一基于 Streamlit 的 Web 应用，主入口为项目根目录下的 `app.py`。该应用读取结果目录中的 CSV 和 JSON 文件，以页面形式呈现实验结果。系统默认同时加载完整异构图和仅地块邻接图两套结果，便于直接对比加入交通设施关系前后的差异。
+
+\ThesisFigure{fig-5-1-system.pdf}{系统架构图}{图 5-1 建议插入处：系统架构图。建议画成四层结构：数据层、训练层、结果层、展示层。}{fig:fig-5-1-system}
+
+\section{技术栈与开发环境}
+
+本文项目代码基于 Python 3.11 开发，使用以下主要第三方库：PyTorch 和 PyTorch Geometric 用于图神经网络模型构建与训练；NumPy 和 Pandas 用于数据处理和指标计算；Matplotlib 用于实验图表生成；Streamlit 用于前端可视化展示；Scikit-learn 用于数据归一化和部分评价指标计算。项目代码通过批处理脚本（`.bat`）整合关键操作，包括启动训练、启动前端、生成分析报告和运行专项实验，便于在 Windows 环境下快速执行。
+
+项目代码组织遵循模块化原则。`clean\_baseline/nanjing\_hetero\_stgnn/` 目录将南京数据集特有的常量定义、数据加载、模型实现和评价指标独立封装为 Python 包，与通用 baseline 实现和实验运行脚本形成清晰的层次关系。这种组织方式使新模型的接入较为便捷：只需在 `graph\_baselines.py` 中定义模型类，并在 `run\_all\_baselines.py` 中注册模型名称即可参与统一训练和评估。
+
+\section{训练与结果输出}
+
+项目主训练入口 `run\_train.bat` 内部调用 `clean\_baseline/run\_all\_baselines.py`。该脚本通过 argparse 提供以下关键命令行参数：
+
+\begin{itemize}
+\item `--models`：指定训练模型子集，例如 `NN GeoHG MART-HGNN`；
+\item `--epochs`：最大训练轮数，任务一默认 100，任务二默认 80；
+\item `--patience`：early stopping 耐心值，默认 20；
+\item `--seed`：随机种子，默认 42；
+\item `--output`：输出目录名称；
+\item `--use-metro` / `--use-road`：控制是否使用地铁或道路关系；
+\item `--mask-ratio`：任务二遮蔽比例，默认 0.3。
+\end{itemize}
+
+这种命令行接口设计使实验具有较好的可复现性和灵活性。不同图结构设置（完整图、仅地块邻接图、去地铁、去道路）和不同遮蔽比例（10\%--50\%）的实验均可通过修改命令行参数完成，无需改动核心代码。
+
+训练过程中的关键信息（epoch 编号、训练集和验证集各项指标、学习率和 best epoch）通过日志输出，便于监控训练进展。训练完成后，结果目录通常包含以下文件：
+
+\begin{itemize}
+\item `task1\_leaderboard.csv` / `task2\_leaderboard.csv`：各模型在测试集上的 Morph MAE、POI MAE、POI KL 和 Overall 分数；
+\item `task2\_yearly\_metrics.csv`：各模型在各年份上的指标明细；
+\item `task1\_predictions/` / `task2\_predictions/`：各模型对每个地块的详细预测值；
+\item `dashboard\_summary.json`：包含任务一和任务二最佳模型、最佳分数等汇总信息。
+\end{itemize}
+
+除主实验外，项目还提供了若干专项实验脚本：`run\_thesis\_analysis\_report.py` 用于自动生成论文分析报告和统计表格；`run\_thesis\_stability\_experiments.py` 用于多 seed 稳定性实验；`run\_thesis\_workload\_experiments.py` 用于组件消融、关系消融和遮蔽比例鲁棒性实验。这些脚本共享同一套训练基础设施，但针对不同的分析目标进行了专门化设计。
+
+\section{前端展示页面}
+
+前端系统通过 `run\_app.bat` 启动 Streamlit 应用。应用的主入口 `app.py` 约 1,200 行，实现了以下核心页面：
+
+\textbf{项目概览页（Home）}：展示项目标题、数据概览指标卡（地块节点数、历史年份范围、地铁站点数、道路节点数）和完整异构图与仅地块邻接图的任务一/任务二最佳模型及分数。该页面为使用者提供项目的整体印象。
+
+\textbf{任务一预测结果页（Task 1）}：展示完整异构图和仅地块邻接图下的任务一模型排行榜。每个图结构下按 Overall 分数升序排列 7 个模型，并呈现 Morph MAE、POI MAE 和 Overall 三项指标。页面顶部以指标卡突出最佳模型及其分数。
+
+\textbf{任务二补全结果页（Task 2）}：与任务一页面类似布局，但展示任务二属性补全的模型对比。在该页面中，MART-HGNN 通常位于榜首且与第二名差距显著，直观体现了本文模型在属性补全任务中的优势。
+
+\textbf{双结果对比页（Dual View）}：将完整异构图和仅地块邻接图的任务一和任务二结果并列展示，便于直接比较加入交通设施关系前后的模型表现差异。通过页面切换或并排布局，使用者可以快速观察地铁关系和道路关系对不同任务和不同模型的影响方向。
+
+\textbf{模型资产页（Model Assets）}：列出接入统一训练框架的全部模型信息，包括模型名称、类型说明和选择理由，为使用者提供模型背景。
+
+\textbf{地块级预测明细页（Prediction Details）}：允许使用者选择模型和预测文件，以表格形式浏览每个地块的预测数值。该页面有助于发现模型在特定地块上的预测表现，辅助误差分析和案例研究。
+
+\ThesisFigure{fig-5-2-frontend-home.png}{前端首页截图}{图 5-2 建议插入处：前端首页截图。建议截取项目标题、指标卡片和双结果说明区域。}{fig:fig-5-2-frontend-home}
+
+\ThesisFigure{fig-5-3-task1-page.png}{任务一模型对比截图}{图 5-3 建议插入处：任务一模型对比页面截图。建议展示完整图与仅地块邻接图的任务一结果对比。}{fig:fig-5-3-task1-page}
+
+\ThesisFigure{fig-5-4-task2-page.png}{任务二模型对比截图}{图 5-4 建议插入处：任务二模型对比页面截图。建议展示 MART-HGNN 与其他 baseline 的 Overall 对比。}{fig:fig-5-4-task2-page}
+
+\ThesisFigure{fig-5-5-prediction-detail.png}{地块级预测明细截图}{图 5-5 建议插入处：地块级预测明细截图。建议展示某个模型的预测文件选择和表格预览。}{fig:fig-5-5-prediction-detail}
+
+\section{系统实现意义}
+
+前端系统的作用不仅是展示结果，也具有以下实际价值。
+
+第一，系统便于实验结果的快速检查和质量验证。通过可视化页面，可以快速比较不同模型在 Morph MAE、POI MAE 和 Overall 上的差异，确认实验结果是否符合预期。如果某个模型的指标出现异常值，可以通过页面即时发现并回溯检查。
+
+第二，系统有助于实验解读和分析。完整异构图和仅地块邻接图的双结果对比页面使交通设施关系的作用一目了然；地块级预测明细页面支持按地块粒度查看预测值，辅助识别高误差地块并开展案例研究。
+
+第三，系统体现了工程完整性。本文并非只完成模型训练脚本，而是形成了从数据处理、模型训练、结果保存到前端展示的完整流程。这一完整流程有助于毕业设计的汇报、答辩和结果复核，也为后续研究者在该框架基础上开展新实验提供了便利。
+
+第四，Streamlit 框架的选择降低了前端开发成本。Streamlit 是面向数据科学场景的 Python Web 框架，通过简单的 API 即可将 DataFrame、图表和文本组织为可交互的 Web 页面。这使得本文能够将主要精力集中在模型研究和实验分析上，同时保持前端展示的可用性和专业性。
+
+\section{本章小结}
+
+本章从系统架构、技术栈、训练流程、结果输出和前端页面五个方面介绍了项目的实现与可视化展示。系统以统一的命令行接口和标准化的输出格式连接了数据处理、模型训练、结果保存和前端展示四个层次。Streamlit 前端应用提供了项目概览、双任务模型对比、双图结构对比和地块级预测明细等页面，为实验结果的可视化检查和汇报展示提供了实用工具。该系统的完整性和可用性增强了本文工作的工程价值。

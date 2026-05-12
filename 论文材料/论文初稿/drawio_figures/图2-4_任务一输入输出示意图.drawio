@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.8.0">
+  <diagram name="图2-4 任务一输入输出" id="task1_io">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="550" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="title" value="任务一：基于历史信息预测 2024 年地块状态" style="text;html=1;fontSize=15;fontStyle=1;fillColor=#2F5F8F;strokeColor=#1A3A5C;fontColor=#FFFFFF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="840" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 输入区域 ===== -->
+        <mxCell id="input_bg" value="" style="rounded=1;fillColor=#E3F0FB;strokeColor=#6C8EBF;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="840" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="input_label" value="输入：2015–2023 年历史年度图快照" style="text;html=1;fontSize=13;fontStyle=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="85" width="520" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- 年份列 -->
+        <mxCell id="y2015" value="2015" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="50" y="135" width="80" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="y2016" value="2016" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="145" y="135" width="80" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="y2017" value="2017" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="240" y="135" width="80" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="y2018" value="2018" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="335" y="135" width="80" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="y2019" value="2019" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="430" y="135" width="80" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="y2020" value="2020" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="525" y="135" width="80" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="y2021" value="2021" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="620" y="135" width="80" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="y2022" value="2022" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="715" y="135" width="80" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="y2023" value="2023" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;fontStyle=1;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="810" y="135" width="55" height="42" as="geometry"/>
+        </mxCell>
+
+        <!-- 每一年含什么 -->
+        <mxCell id="year_content" value="每年图快照包含：地块节点特征（形态 + POI 比例 + 类别编码）+ 地铁/道路节点特征 + 三类边关系" style="text;html=1;fontSize=10;fillColor=none;strokeColor=none;align=center;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="100" y="190" width="720" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 大箭头 ===== -->
+        <mxCell id="big_arrow" value="" style="endArrow=block;html=1;strokeWidth=4;strokeColor=#2F5F8F;fillColor=#2F5F8F;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="460" y="240" as="sourcePoint"/>
+            <mxPoint x="460" y="300" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ===== 模型区域 ===== -->
+        <mxCell id="model_bg" value="" style="rounded=1;fillColor=#F5F5F5;strokeColor=#888888;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="305" width="840" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="model_label" value="时序图神经网络模型" style="text;html=1;fontSize=13;fontStyle=1;fillColor=#E1D5E7;strokeColor=#9673A6;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="300" y="310" width="320" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="models" value="NN | GeoHG | HetGFD | SE-HTGNN | HHGT | HTHGN | &lt;b&gt;MART-HGNN&lt;/b&gt;" style="text;html=1;fontSize=11;fillColor=none;strokeColor=none;align=center;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="40" y="348" width="840" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 输出大箭头 ===== -->
+        <mxCell id="out_arrow" value="" style="endArrow=block;html=1;strokeWidth=4;strokeColor=#2F5F8F;fillColor=#2F5F8F;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="460" y="395" as="sourcePoint"/>
+            <mxPoint x="460" y="440" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ===== 输出 ===== -->
+        <mxCell id="output_bg" value="" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="445" width="840" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="output_label" value="输出：2024 年预测结果" style="text;html=1;fontSize=13;fontStyle=1;fillColor=#2F5F8F;strokeColor=#1A3A5C;fontColor=#FFFFFF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="320" y="450" width="280" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="output_morph" value="形态指标预测&#xa;(6项)" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="120" y="485" width="180" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="output_plus" value="+" style="text;html=1;fontSize=18;fontStyle=1;align=center;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="310" y="485" width="30" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="output_poi" value="POI 功能分布预测&#xa;(各类别比例)" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="350" y="485" width="180" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="output_eval" value="→" style="text;html=1;fontSize=18;fontStyle=1;align=center;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="540" y="485" width="30" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="output_overall" value="Overall = Morph MAE + POI MAE" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D6B656;html=1;fontSize=11;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="485" width="260" height="35" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

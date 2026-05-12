@@ -1,0 +1,82 @@
+\documentclass{seuthesis}
+
+\usepackage{array}
+\usepackage{tabularx}
+
+\newcommand{\ThesisFigure}[4]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{imgs/#1}{%
+      \includegraphics[width=0.86\textwidth]{#1}%
+    }{%
+      \fbox{\parbox[c][0.20\textheight][c]{0.82\textwidth}{\centering
+      \textbf{#2}\\[0.6em]
+      当前为插图占位。请将 draw.io 导出图或前端截图放入：\\
+      \texttt{imgs/#1}\\[0.6em]
+      \small #3}}%
+    }
+    \caption{#2}
+    \label{#4}
+  \end{figure}
+}
+
+\addkey{城市地块}{Urban parcel}
+\addkey{异构图神经网络}{Heterogeneous graph neural network}
+\addkey{时序建模}{Temporal modelling}
+\addkey{属性补全}{Attribute completion}
+\addkey{兴趣点}{Point of interest}
+
+\seusetup{
+  title                          = {面向南京地块形态与功能预测的异构时序图神经网络研究},
+  subtitle                       = {基于 MART-HGNN 的属性补全与预测方法},
+  author                         = {刘子涵},
+  student_id                     = {待填写},
+  school                         = {待填写学院},
+  major                          = {待填写专业},
+  supervisor                     = {待填写},
+  date_range                     = {2026.03——2026.05},
+  cover_date                     = {2026-05-11},
+  originality_date               = {2026-05-11},
+  authorization_author_date      = {2026-05-11},
+  authorization_supervisor_date  = {2026-05-11},
+  ai_scope                       = {12},
+  ai_used                        = yes,
+  ai_checkbox_style              = checkedbox,
+  ai_student_date                = {2026-05-11},
+  ai_teacher_date                = {2026-05-11},
+  ai_teacher_comment             = {待指导教师确认。}
+}
+
+\seuaiitem{
+  tool_version = {ChatGPT / Codex},
+  process = {辅助进行代码调试、实验结果整理、论文初稿组织和语言润色；模型设计、实验结论和最终表述均由本人核验与修改。},
+  pages   = {论文初稿相关章节、实验表格和插图说明}
+}
+
+\begin{document}
+
+\seumakefrontmatter
+
+\seuprefacematter
+\seumakechineseabstract
+\seumakeenglishabstract
+\seumaketableofcontents
+
+\seumainmatter
+\input{content/chapter1.tex}
+\input{content/chapter2.tex}
+\input{content/chapter3.tex}
+\input{content/chapter4.tex}
+\input{content/chapter5.tex}
+\input{content/chapter6.tex}
+
+\nocite{*}
+\seuprintbibliography
+
+\appendix
+\input{content/appendix-a.tex}
+\input{content/acknowledgements.tex}
+
+\seumottopage
+
+\end{document}

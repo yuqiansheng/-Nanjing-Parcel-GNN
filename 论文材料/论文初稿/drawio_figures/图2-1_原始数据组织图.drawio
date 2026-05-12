@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.8.0">
+  <diagram name="图2-1 原始数据组织" id="data_org">
+    <mxGraphModel dx="1100" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="650" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="title" value="原始数据来源" style="text;html=1;fontSize=15;fontStyle=1;fillColor=#2F5F8F;strokeColor=#1A3A5C;fontColor=#FFFFFF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="800" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 五类数据输入 ===== -->
+        <!-- 地块属性表 -->
+        <mxCell id="src1_icon" value="📋" style="text;html=1;fontSize=24;align=center;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="50" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="src1" value="&lt;b&gt;地块属性表&lt;/b&gt;" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;html=1;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="75" width="230" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="src1_fields" value="地块编号 · 跨年对齐编码&#xa;用地性质 · 临路类型&#xa;地块面积 · 容积率 · 总建筑面积&#xa;建筑密度 · 建筑最大高度&#xa;建筑平均高度&#xa;年份标记 (2015–2024)" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="50" y="100" width="210" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- POI关联表 -->
+        <mxCell id="src2" value="&lt;b&gt;POI 关联表&lt;/b&gt;" style="rounded=1;fillColor=#E3F0FB;strokeColor=#6C8EBF;html=1;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="290" y="75" width="230" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="src2_fields" value="POI 与地块对应关系&#xa;POI 一级类别（商业/交通/医疗&#xa;  教育/居住/公共服务等）&#xa;POI 地理坐标&#xa;按地块统计各类 POI 数量 → 比例" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="300" y="100" width="210" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- 地块邻接关系表 -->
+        <mxCell id="src3" value="&lt;b&gt;地块邻接关系表&lt;/b&gt;" style="rounded=1;fillColor=#FFF9E6;strokeColor=#D6B656;html=1;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="540" y="75" width="230" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="src3_fields" value="地块 From–To 邻接对&#xa;用于构造地块-地块边&#xa;反映空间相邻关系&#xa;同一地块可能有多个邻接地块" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="550" y="100" width="210" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- 地铁-地块关系表 -->
+        <mxCell id="src4" value="&lt;b&gt;地铁站点-地块关系表&lt;/b&gt;" style="rounded=1;fillColor=#E1D5E7;strokeColor=#9673A6;html=1;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="230" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="src4_fields" value="地铁站点在一定范围内关联的地块&#xa;站点坐标 · 站点ID&#xa;关联半径阈值&#xa;用于构造地铁-地块边" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="50" y="255" width="210" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- 道路-地块关系表 -->
+        <mxCell id="src5" value="&lt;b&gt;道路-地块关系表&lt;/b&gt;" style="rounded=1;fillColor=#FDEBEA;strokeColor=#B85450;html=1;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="290" y="230" width="230" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="src5_fields" value="道路与地块的空间联系&#xa;道路几何信息（长度/经纬度范围）&#xa;用于构造道路-地块边&#xa;可能引入一定噪声" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="300" y="255" width="210" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- 地铁与道路几何信息 -->
+        <mxCell id="src6" value="&lt;b&gt;交通设施几何信息&lt;/b&gt;" style="rounded=1;fillColor=#F5F5F5;strokeColor=#888888;html=1;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="540" y="230" width="230" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="src6_fields" value="地铁：站点经纬度、名称&#xa;道路：长度、经纬度范围&#xa;  中心坐标、坐标跨度&#xa;  坐标点数量" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="550" y="255" width="210" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头集合 -->
+        <mxCell id="arr1" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#81C784;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="155" y="210" as="sourcePoint"/>
+            <mxPoint x="155" y="380" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr2" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="405" y="210" as="sourcePoint"/>
+            <mxPoint x="405" y="380" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr3" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#D6B656;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="655" y="210" as="sourcePoint"/>
+            <mxPoint x="655" y="380" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr4" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#9673A6;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="155" y="345" as="sourcePoint"/>
+            <mxPoint x="155" y="380" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr5" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#B85450;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="405" y="345" as="sourcePoint"/>
+            <mxPoint x="405" y="380" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr6" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#888888;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="655" y="345" as="sourcePoint"/>
+            <mxPoint x="655" y="380" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ===== 统一数据处理模块 ===== -->
+        <mxCell id="process_box" value="&lt;b&gt;统一数据处理模块&lt;/b&gt;" style="rounded=1;fillColor=#2F5F8F;strokeColor=#1A3A5C;fontColor=#FFFFFF;html=1;fontSize=14;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="760" height="46" as="geometry"/>
+        </mxCell>
+
+        <!-- 子处理步骤 -->
+        <mxCell id="proc1" value="缺失值处理" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="60" y="445" width="110" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="proc2" value="类别编码" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="185" y="445" width="110" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="proc3" value="数值归一化" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="310" y="445" width="110" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="proc4" value="POI比例计算" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="435" y="445" width="110" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="proc5" value="几何特征提取" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="445" width="110" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="proc6" value="图结构构建" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="685" y="445" width="100" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- 输出说明 -->
+        <mxCell id="output_note" value="输出：数值化节点特征矩阵 + 多类型边索引 + 任务标签 → 供模型训练使用" style="text;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#888888;rounded=1;align=center;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="140" y="500" width="540" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部：2015-2024 -->
+        <mxCell id="year_bar" value="数据覆盖年份：2015 — 2016 — 2017 — 2018 — 2019 — 2020 — 2021 — 2022 — 2023 — 2024（共10年）" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;html=1;fontSize=11;align=center;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="555" width="760" height="36" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

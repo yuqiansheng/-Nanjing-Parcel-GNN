@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.8.0">
+  <diagram name="图2-3 异构图结构" id="hetero_graph">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 背景区块 -->
+        <mxCell id="bg" value="" style="rounded=1;fillColor=#FAFAFA;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="840" height="560" as="geometry"/>
+        </mxCell>
+
+        <!-- 标题 -->
+        <mxCell id="title" value="南京地块异构图结构示意" style="text;html=1;fontSize=15;fontStyle=1;fillColor=none;strokeColor=none;align=center;fontColor=#1F2933;" vertex="1" parent="1">
+          <mxGeometry x="250" y="25" width="360" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 地块节点（蓝色圆形） ===== -->
+        <mxCell id="p1" value="" style="ellipse;fillColor=#2F5F8F;strokeColor=#1A3A5C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1_label" value="地块" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#1A3A5C;" vertex="1" parent="1">
+          <mxGeometry x="100" y="160" width="60" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p2" value="" style="ellipse;fillColor=#2F5F8F;strokeColor=#1A3A5C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="280" y="70" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2_label" value="地块" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#1A3A5C;" vertex="1" parent="1">
+          <mxGeometry x="280" y="130" width="60" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p3" value="" style="ellipse;fillColor=#2F5F8F;strokeColor=#1A3A5C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="280" y="220" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3_label" value="地块" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#1A3A5C;" vertex="1" parent="1">
+          <mxGeometry x="280" y="280" width="60" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p4" value="" style="ellipse;fillColor=#2F5F8F;strokeColor=#1A3A5C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="460" y="120" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4_label" value="地块" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#1A3A5C;" vertex="1" parent="1">
+          <mxGeometry x="460" y="180" width="60" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p5" value="" style="ellipse;fillColor=#2F5F8F;strokeColor=#1A3A5C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="600" y="200" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5_label" value="地块" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#1A3A5C;" vertex="1" parent="1">
+          <mxGeometry x="600" y="260" width="60" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p6" value="" style="ellipse;fillColor=#2F5F8F;strokeColor=#1A3A5C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="720" y="100" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="p6_label" value="地块" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#1A3A5C;" vertex="1" parent="1">
+          <mxGeometry x="720" y="160" width="60" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 地铁节点（绿色圆形） ===== -->
+        <mxCell id="m1" value="" style="ellipse;fillColor=#2F7D62;strokeColor=#1A4D3A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="180" y="310" width="45" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1_label" value="地铁站" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#1A4D3A;" vertex="1" parent="1">
+          <mxGeometry x="175" y="355" width="55" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m2" value="" style="ellipse;fillColor=#2F7D62;strokeColor=#1A4D3A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="440" y="350" width="45" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2_label" value="地铁站" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#1A4D3A;" vertex="1" parent="1">
+          <mxGeometry x="435" y="395" width="55" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m3" value="" style="ellipse;fillColor=#2F7D62;strokeColor=#1A4D3A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="650" y="350" width="45" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3_label" value="地铁站" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#1A4D3A;" vertex="1" parent="1">
+          <mxGeometry x="645" y="395" width="55" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 道路节点（橙色圆形） ===== -->
+        <mxCell id="r1" value="" style="ellipse;fillColor=#B56B2A;strokeColor=#7D4A1C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="570" y="70" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1_label" value="道路" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#7D4A1C;" vertex="1" parent="1">
+          <mxGeometry x="570" y="110" width="40" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r2" value="" style="ellipse;fillColor=#B56B2A;strokeColor=#7D4A1C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="760" y="310" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2_label" value="道路" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=center;fontColor=#7D4A1C;" vertex="1" parent="1">
+          <mxGeometry x="760" y="350" width="40" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 地块-地块邻接边（蓝色） ===== -->
+        <mxCell id="e_pp1" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="160" y="130" as="sourcePoint"/><mxPoint x="280" y="100" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_pp2" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="160" y="160" as="sourcePoint"/><mxPoint x="280" y="250" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_pp3" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="310" y="250" as="sourcePoint"/><mxPoint x="460" y="150" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_pp4" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="520" y="150" as="sourcePoint"/><mxPoint x="600" y="230" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_pp5" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="340" y="100" as="sourcePoint"/><mxPoint x="490" y="150" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_pp6" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="520" y="180" as="sourcePoint"/><mxPoint x="720" y="130" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== 地铁-地块边（绿色） ===== -->
+        <mxCell id="e_mp1" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#2F7D62;dashed=1;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="200" y="333" as="sourcePoint"/><mxPoint x="310" y="250" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_mp2" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#2F7D62;dashed=1;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="200" y="333" as="sourcePoint"/><mxPoint x="130" y="160" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_mp3" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#2F7D62;dashed=1;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="460" y="373" as="sourcePoint"/><mxPoint x="490" y="180" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_mp4" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#2F7D62;dashed=1;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="670" y="373" as="sourcePoint"/><mxPoint x="630" y="260" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== 道路-地块边（橙色） ===== -->
+        <mxCell id="e_rp1" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#B56B2A;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="590" y="90" as="sourcePoint"/><mxPoint x="310" y="100" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_rp2" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#B56B2A;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="590" y="110" as="sourcePoint"/><mxPoint x="630" y="230" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_rp3" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#B56B2A;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="780" y="330" as="sourcePoint"/><mxPoint x="750" y="130" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <!-- ===== 图例 ===== -->
+        <mxCell id="legend_bg" value="" style="rounded=1;fillColor=#FFFFFF;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="800" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_title" value="图例" style="text;html=1;fontSize=12;fontStyle=1;fillColor=none;strokeColor=none;align=left;fontColor=#1F2933;" vertex="1" parent="1">
+          <mxGeometry x="55" y="435" width="100" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- 节点图例 -->
+        <mxCell id="leg_p" value="" style="ellipse;fillColor=#2F5F8F;strokeColor=#1A3A5C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="465" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_p_txt" value="地块节点" style="text;html=1;fontSize=10;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="95" y="468" width="70" height="22" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leg_m" value="" style="ellipse;fillColor=#2F7D62;strokeColor=#1A4D3A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="175" y="465" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_m_txt" value="地铁站点节点" style="text;html=1;fontSize=10;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="210" y="468" width="90" height="22" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leg_r" value="" style="ellipse;fillColor=#B56B2A;strokeColor=#7D4A1C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="310" y="465" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_r_txt" value="道路节点" style="text;html=1;fontSize=10;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="345" y="468" width="70" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- 边图例 -->
+        <mxCell id="leg_e1" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6C8EBF;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="60" y="515" as="sourcePoint"/><mxPoint x="130" y="515" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="leg_e1_txt" value="地块-地块邻接边" style="text;html=1;fontSize=10;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="140" y="504" width="110" height="22" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leg_e2" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#2F7D62;dashed=1;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="270" y="515" as="sourcePoint"/><mxPoint x="340" y="515" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="leg_e2_txt" value="地铁-地块关联边" style="text;html=1;fontSize=10;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="350" y="504" width="110" height="22" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leg_e3" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#B56B2A;dashed=1;dashPattern=4 4;" edge="1" parent="1">
+          <mxGeometry><mxPoint x="480" y="515" as="sourcePoint"/><mxPoint x="550" y="515" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="leg_e3_txt" value="道路-地块关联边" style="text;html=1;fontSize=10;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="560" y="504" width="110" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- 标注 -->
+        <mxCell id="note" value="图中包含 3 类节点、3 类边，构成完整异构图；仅地块邻接图仅保留蓝色节点和蓝色边。" style="text;html=1;fontSize=10;fillColor=#FFF9E6;strokeColor=#D6B656;rounded=1;align=center;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="60" y="540" width="760" height="22" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

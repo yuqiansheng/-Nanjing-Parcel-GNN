@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.8.0">
+  <diagram name="图3-1 Baseline分类" id="baseline">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="650" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="title" value="Baseline 方法分类与选择依据" style="text;html=1;fontSize=15;fontStyle=1;fillColor=#2F5F8F;strokeColor=#1A3A5C;fontColor=#FFFFFF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="880" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 左列：分类维度 ===== -->
+        <mxCell id="dim_title" value="建模范式" style="text;html=1;fontSize=13;fontStyle=1;fillColor=#F5F5F5;strokeColor=#888888;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="150" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="model_title" value="模型" style="text;html=1;fontSize=13;fontStyle=1;fillColor=#F5F5F5;strokeColor=#888888;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="80" width="150" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="reason_title" value="选择理由（与本文任务的对应关系）" style="text;html=1;fontSize=13;fontStyle=1;fillColor=#F5F5F5;strokeColor=#888888;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="360" y="80" width="560" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- 第1行：非图结构 -->
+        <mxCell id="cat1" value="非图结构" style="rounded=1;fillColor=#E3F0FB;strokeColor=#6C8EBF;html=1;fontSize=11;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="135" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="model1" value="&lt;b&gt;NN&lt;/b&gt;" style="rounded=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;html=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="135" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="reason1" value="仅使用节点自身特征，不使用图结构，用于判断图结构是否带来额外增益" style="rounded=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;html=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="135" width="560" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 第2行：空间异构图 -->
+        <mxCell id="cat2" value="空间异构图" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;html=1;fontSize=11;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="model2" value="&lt;b&gt;GeoHG&lt;/b&gt;" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="200" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="reason2" value="面向地块、地铁、道路等多类型空间实体的异构图建模，与本文多类型节点场景对应" style="rounded=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;html=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="200" width="560" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 第3行：缺失特征补全 -->
+        <mxCell id="cat3" value="缺失特征补全" style="rounded=1;fillColor=#FDEBEA;strokeColor=#B85450;html=1;fontSize=11;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="265" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="model3" value="&lt;b&gt;HetGFD&lt;/b&gt;" style="rounded=1;fillColor=#FFFFFF;strokeColor=#B85450;html=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="265" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="reason3" value="针对异构图中缺失特征进行生成式补全，与任务二的属性遮蔽和补全设定直接相关" style="rounded=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;html=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="265" width="560" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 第4行：异构时序图 -->
+        <mxCell id="cat4" value="异构时序图" style="rounded=1;fillColor=#FFF9E6;strokeColor=#D6B656;html=1;fontSize=11;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="model4" value="&lt;b&gt;SE-HTGNN&lt;/b&gt;" style="rounded=1;fillColor=#FFFFFF;strokeColor=#D6B656;html=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="330" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="reason4" value="对应年度图快照和多关系时序建模需求，覆盖异构性和时间序列两个核心挑战" style="rounded=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;html=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="330" width="560" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 第5行：异构图 Transformer -->
+        <mxCell id="cat5" value="异构图 Transformer" style="rounded=1;fillColor=#E1D5E7;strokeColor=#9673A6;html=1;fontSize=11;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="395" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="model5" value="&lt;b&gt;HHGT&lt;/b&gt;" style="rounded=1;fillColor=#FFFFFF;strokeColor=#9673A6;html=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="395" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="reason5" value="将 Transformer 注意力机制引入异构图，提供与消息传递范式不同的建模视角" style="rounded=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;html=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="395" width="560" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 第6行：异构时序超图 -->
+        <mxCell id="cat6" value="异构时序超图" style="rounded=1;fillColor=#D5E8D4;strokeColor=#82B366;html=1;fontSize=11;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="model6" value="&lt;b&gt;HTHGN&lt;/b&gt;" style="rounded=1;fillColor=#FFFFFF;strokeColor=#82B366;html=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="200" y="460" width="150" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="reason6" value="结合高阶超图关系与时序建模，与本文 MART-HGNN 的超图分支设计最为接近" style="rounded=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;html=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="360" y="460" width="560" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 本文方法 ===== -->
+        <mxCell id="ours_bg" value="" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="880" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ours_cat" value="本文方法" style="rounded=1;fillColor=#D6B656;strokeColor=#A68A32;html=1;fontSize=12;fontStyle=1;fontColor=#FFFFFF;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="548" width="130" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="ours_model" value="&lt;b&gt;MART-HGNN&lt;/b&gt;&#xa;缺失感知 · 关系自适应融合" style="rounded=1;fillColor=#FFFFFF;strokeColor=#D6B656;html=1;fontSize=11;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="220" y="543" width="200" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="ours_desc" value="针对任务二设计：显式缺失感知 + 自适应关系融合 + 高阶超图分支 + 时序注意力 + 形态/POI 双解码头" style="rounded=1;fillColor=#FFFFFF;strokeColor=#D6B656;html=1;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="543" width="460" height="54" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

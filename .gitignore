@@ -1,0 +1,54 @@
+# Raw GIS data files (too large, ~260MB)
+地块+地铁+道路/
+
+# Legacy cloned repo (has its own .git)
+GNN-land-use/
+
+# IDE config
+.idea/
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# LaTeX temp files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
+# Fonts (large)
+论文材料/论文初稿/SEU-Overleaf-南京地块论文/fonts/
+
+# Temp/preview files
+论文材料/论文初稿/docx_word_preview_pages/
+论文材料/论文初稿/latex_pdf_preview_pages/
+论文材料/论文初稿/seu_latex_template_preview_pages/
+论文材料/论文初稿/seu_word_template_preview_pages/
+论文材料/论文初稿/_pdf_extracted_text.txt
+论文材料/论文初稿/*_预览.pdf
+论文材料/论文初稿/南京地块毕业论文初稿_SEU模板_prompt优化版.pdf
+
+# Template source (not our thesis)
+论文材料/论文模板/
+论文材料/论文初稿/Overleaf-LaTeX-南京地块论文/
+
+# Word docx files (LaTeX is the primary version)
+论文材料/论文初稿/*.docx
+
+# OS files
+.DS_Store
+Thumbs.db

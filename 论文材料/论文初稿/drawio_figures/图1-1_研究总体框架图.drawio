@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.8.0">
+  <diagram name="图1-1 研究总体框架" id="framework">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="650" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ========== 第1行：数据输入 ========== -->
+        <mxCell id="data_title" value="数据输入" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#D5E8D4;strokeColor=#82B366;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="180" height="36" as="geometry"/>
+        </mxCell>
+        <!-- 五个数据块 -->
+        <mxCell id="data1" value="地块属性表" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="100" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="data2" value="POI关联表" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="130" y="80" width="100" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="data3" value="地块邻接关系" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="140" width="100" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="data4" value="地铁-地块关系" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="130" y="140" width="100" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="data5" value="道路-地块关系" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="75" y="200" width="100" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头：数据→图构建 -->
+        <mxCell id="arr1" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#555555;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="240" y="140" as="sourcePoint"/>
+            <mxPoint x="300" y="140" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== 第2列：异构图构建 ========== -->
+        <mxCell id="graph_title" value="异构图构建" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="310" y="30" width="180" height="36" as="geometry"/>
+        </mxCell>
+        <!-- 三类节点+边 -->
+        <mxCell id="graph_box" value="地块节点 · 地铁节点 · 道路节点&#xa;地块邻接边 · 地铁关联边 · 道路关联边" style="rounded=1;fillColor=#E3F0FB;strokeColor=#6C8EBF;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="300" y="80" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <!-- 2015-2024 标注 -->
+        <mxCell id="graph_year" value="2015—2024 年度图快照" style="rounded=1;fillColor=#E3F0FB;strokeColor=#6C8EBF;html=1;fontSize=10;align=center;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="315" y="175" width="170" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头：图构建→任务 -->
+        <mxCell id="arr2" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#555555;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="520" y="140" as="sourcePoint"/>
+            <mxPoint x="580" y="140" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== 第3列：任务定义 ========== -->
+        <mxCell id="task_title" value="任务定义" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#FFF2CC;strokeColor=#D6B656;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="590" y="30" width="180" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="task1_box" value="&lt;b&gt;任务一：2024年预测&lt;/b&gt;&#xa;2015–2023历史特征 → 2024年预测" style="rounded=1;fillColor=#FFF9E6;strokeColor=#D6B656;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="580" y="80" width="200" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="task2_box" value="&lt;b&gt;任务二：属性补全&lt;/b&gt;&#xa;遮蔽地块属性 → 邻域结构补全" style="rounded=1;fillColor=#FFF9E6;strokeColor=#D6B656;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="580" y="145" width="200" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头：任务→模型 -->
+        <mxCell id="arr3" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#555555;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="800" y="140" as="sourcePoint"/>
+            <mxPoint x="860" y="140" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== 第4列：模型方法 ========== -->
+        <mxCell id="model_title" value="模型方法" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#E1D5E7;strokeColor=#9673A6;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="870" y="30" width="180" height="36" as="geometry"/>
+        </mxCell>
+        <!-- Baseline -->
+        <mxCell id="baseline_box" value="&lt;b&gt;Baseline (6个)&lt;/b&gt;&#xa;NN · GeoHG · HetGFD&#xa;SE-HTGNN · HHGT · HTHGN" style="rounded=1;fillColor=#F3EAF7;strokeColor=#9673A6;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="860" y="75" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <!-- MART-HGNN -->
+        <mxCell id="ours_box" value="&lt;b&gt;MART-HGNN (本文)&lt;/b&gt;&#xa;缺失感知 · 关系自适应&#xa;高阶超图 · 时序注意力 · 双解码" style="rounded=1;fillColor=#E1D5E7;strokeColor=#9673A6;html=1;fontSize=10;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="860" y="150" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头：模型→实验 -->
+        <mxCell id="arr4" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#555555;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1080" y="140" as="sourcePoint"/>
+            <mxPoint x="1140" y="140" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 但下一页宽度不够，换行 -->
+
+        <!-- ========== 第2行左：实验评估 ========== -->
+        <mxCell id="exp_title" value="实验评估" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#F8CECC;strokeColor=#B85450;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="430" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="exp1" value="主实验结果对比" style="rounded=1;fillColor=#FDEBEA;strokeColor=#B85450;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="130" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="exp2" value="组件消融实验" style="rounded=1;fillColor=#FDEBEA;strokeColor=#B85450;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="185" y="330" width="130" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="exp3" value="关系消融实验" style="rounded=1;fillColor=#FDEBEA;strokeColor=#B85450;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="330" y="330" width="130" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="exp4" value="遮蔽比例鲁棒性" style="rounded=1;fillColor=#FDEBEA;strokeColor=#B85450;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="390" width="130" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="exp5" value="多seed稳定性" style="rounded=1;fillColor=#FDEBEA;strokeColor=#B85450;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="185" y="390" width="130" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="exp6" value="模型复杂度分析" style="rounded=1;fillColor=#FDEBEA;strokeColor=#B85450;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="330" y="390" width="130" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头：实验→前端 -->
+        <mxCell id="arr5" value="" style="endArrow=block;html=1;strokeWidth=2;strokeColor=#555555;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="480" y="370" as="sourcePoint"/>
+            <mxPoint x="540" y="370" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== 第2行右：前端展示 ========== -->
+        <mxCell id="front_title" value="前端展示系统" style="text;html=1;fontSize=14;fontStyle=1;fillColor=#D5E8D4;strokeColor=#82B366;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="550" y="280" width="180" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="front_box" value="Streamlit 可视化&#xa;任务对比 · 指标展示&#xa;双结果切换 · 误差分析" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;html=1;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="540" y="330" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- 大框架背景虚线 -->
+        <mxCell id="bg_dotted" value="" style="rounded=1;fillColor=none;strokeColor=#CCCCCC;strokeWidth=1;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
+          <mxGeometry x="10" y="260" width="770" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部输出 -->
+        <mxCell id="output_label" value="输出成果" style="text;html=1;fontSize=13;fontStyle=1;fillColor=#F5F5F5;strokeColor=#666666;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="760" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="out1" value="实验框架与训练流程" style="rounded=1;fillColor=#FAFAFA;strokeColor=#888888;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="170" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="out2" value="MART-HGNN 模型" style="rounded=1;fillColor=#FAFAFA;strokeColor=#888888;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="225" y="520" width="170" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="out3" value="多维度实验分析报告" style="rounded=1;fillColor=#FAFAFA;strokeColor=#888888;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="410" y="520" width="170" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="out4" value="Streamlit 前端系统" style="rounded=1;fillColor=#FAFAFA;strokeColor=#888888;html=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="595" y="520" width="170" height="40" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,5 @@
+﻿model,model_zh,seed,use_metro,use_road,mask_ratio,epochs,patience,test_morph_mae,test_poi_mae,test_poi_kl,test_overall,experiment,variant,variant_zh,delta_vs_full_graph
+MARTHGNN,MART-HGNN (ours),42,True,False,0.3,80,15,0.1496790498495102,0.05229785554111,0.5256951123476028,0.2019769053906202,relation_ablation,no_road,去掉道路关系,-0.0025721900165081024
+MARTHGNN,MART-HGNN (ours),42,True,True,0.3,80,15,0.1517651617527008,0.0527839336544275,0.5311113238334656,0.2045490954071283,relation_ablation,full_graph,完整异构图,0.0
+MARTHGNN,MART-HGNN (ours),42,False,False,0.3,80,15,0.1525919966399669,0.0533439498394727,0.5371877759695053,0.2059359464794397,relation_ablation,block_only,仅地块邻接图,0.0013868510723114014
+MARTHGNN,MART-HGNN (ours),42,False,True,0.3,80,15,0.1563909605145454,0.0530691348016262,0.5317904531955719,0.2094600953161716,relation_ablation,no_metro,去掉地铁关系,0.004910999909043312

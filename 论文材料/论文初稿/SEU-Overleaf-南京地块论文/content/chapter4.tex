@@ -1,0 +1,203 @@
+\chapter{实验设计与结果分析}
+\section{实验设置}
+
+本文实验在统一代码框架下完成。主实验使用 7 个模型进行比较，包括 NN、GeoHG、HetGFD、SE-HTGNN、HHGT、HTHGN 和本文提出的 MART-HGNN。任务一最多训练 100 轮，任务二最多训练 80 轮，并采用 early stopping 机制，根据验证集 Overall 分数选择最佳模型参数。
+
+任务一使用 2015--2023 年历史信息预测 2024 年地块形态和 POI 功能分布。任务二对每一年图快照随机遮蔽 30\% 地块输入特征，并在被遮蔽地块集合上划分训练、验证和测试节点。主实验同时保留完整异构图和仅地块邻接图两套结果，用于分析地铁和道路关系对模型表现的影响。
+
+评价指标包括 Morph MAE、POI MAE、POI KL 和 Overall。Morph MAE 衡量形态数值指标的平均绝对误差；POI MAE 衡量 POI 功能比例的平均绝对误差；POI KL 用于衡量预测 POI 分布与真实分布之间的差异；Overall 为 Morph MAE 与 POI MAE 的加和。本文主表主要报告 Morph MAE、POI MAE 和 Overall，三者均越小越好。
+
+为保证比较公平，所有模型使用相同数据划分、相同输入特征处理、相同训练目标和相同评价指标。近期图模型均作为适配版 baseline 接入统一框架，因此本文结论关注这些建模思想在南京地块任务中的相对表现，而不声称完全复现各原论文的全部实验设置。
+
+\ThesisFigure{fig-4-1-experiment-flow.pdf}{实验流程图}{图 4-1 建议插入处：实验流程图。建议展示“数据划分 → 模型训练 → 验证集早停 → 测试集评估 → 结果文件输出”。}{fig:fig-4-1-experiment-flow}
+
+\section{任务一主实验结果}
+
+完整异构图下任务一结果如下。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+模型 & Morph MAE & POI MAE & Overall \\
+\midrule
+NN & 0.0993 & 0.0578 & 0.1572 \\
+MART-HGNN & 0.1184 & 0.0523 & 0.1706 \\
+HTHGN & 0.1471 & 0.0519 & 0.1990 \\
+HHGT & 0.1482 & 0.0534 & 0.2016 \\
+GeoHG & 0.1563 & 0.0545 & 0.2108 \\
+HetGFD & 0.1594 & 0.0544 & 0.2138 \\
+SE-HTGNN & 0.1592 & 0.0575 & 0.2167 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+可以看到，NN 在任务一中取得最优 Overall 分数 0.1572。该结果说明，在当前任务一设定下，2015--2023 年地块自身历史特征已经提供了较强预测信息。由于任务一目标是预测 2024 年地块状态，且输入包含连续多年历史属性，简单的多层感知机即可捕捉较强的历史外推规律。
+
+这一结果并不意味着图结构对城市预测没有价值，而是说明当前任务一协议更偏向历史特征回归。图模型引入邻域关系后，可能同时引入有用空间信息和邻域噪声。当历史自身特征已经很强时，额外图结构未必能继续提高 Overall 分数。因此，任务一结果应谨慎表述为：在当前 2024 年预测协议下，地块自身历史特征具有较强解释力，图结构尚未形成稳定增益。
+
+\ThesisFigure{fig-4-2-task1-overall.pdf}{任务一 Overall 对比图}{图 4-2 建议插入处：任务一 Overall 柱状图。建议按 Overall 从小到大排序，突出 NN 最优，并在图注中说明“当前协议下历史特征较强”。}{fig:fig-4-2-task1-overall}
+
+\section{任务二主实验结果}
+
+完整异构图下任务二结果如下。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+模型 & Morph MAE & POI MAE & Overall \\
+\midrule
+MART-HGNN & 0.1507 & 0.0524 & 0.2031 \\
+HTHGN & 0.2430 & 0.0660 & 0.3090 \\
+SE-HTGNN & 0.2458 & 0.0707 & 0.3165 \\
+GeoHG & 0.4082 & 0.0815 & 0.4896 \\
+HHGT & 0.4232 & 0.0822 & 0.5054 \\
+HetGFD & 0.4285 & 0.0824 & 0.5109 \\
+NN & 0.4570 & 0.0904 & 0.5473 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+与任务一不同，任务二中地块自身信息被遮蔽，模型必须依赖周边结构和异构关系完成补全。MART-HGNN 取得最优 Overall 分数 0.2031，明显优于其他 baseline。NN 在任务二中表现最差，说明当目标地块自身特征不可见时，单纯依赖节点自身输入难以完成补全。
+
+HTHGN 和 SE-HTGNN 分别位列第二和第三，说明时序图和超图建模对任务二具有价值。MART-HGNN 在这些模型基础上进一步引入显式缺失感知、关系自适应融合、时序注意力和双解码头，因此更适合本文属性补全任务。
+
+\ThesisFigure{fig-4-3-task2-overall.pdf}{任务二 Overall 对比图}{图 4-3 建议插入处：任务二 Overall 柱状图。建议突出 MART-HGNN 与 HTHGN、SE-HTGNN、NN 的差距。}{fig:fig-4-3-task2-overall}
+
+\section{完整图与仅地块邻接图对比}
+
+为分析交通设施关系的贡献，本文比较完整异构图与仅地块邻接图。结果显示，任务一中完整图和仅地块邻接图差异较小，NN 均为最优；任务二中 MART-HGNN 在两种图结构下均表现最好，完整图 Overall 为 0.2031，仅地块邻接图为 0.2034，完整图略优。
+
+该结果说明交通设施关系对任务二有一定价值，但提升幅度较小。原因可能在于，当前地铁和道路关系构造仍较粗，尤其道路关系可能包含一定噪声。因此，后续需要更精细地建模交通设施，例如考虑道路等级、距离衰减、道路类型、连通性或交通流量等信息。
+
+\ThesisFigure{fig-4-4-graph-variant.pdf}{完整图与仅地块邻接图对比图}{图 4-4 建议插入处：完整图与仅地块邻接图对比图。建议用分组柱状图展示任务一和任务二下两种图结构的最佳 Overall。}{fig:fig-4-4-graph-variant}
+
+\section{组件消融实验}
+
+为验证 MART-HGNN 各模块是否具有实际贡献，本文设计组件消融实验。结果如下。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+模型变体 & Overall & 相对完整模型变化 \\
+\midrule
+MART-HGNN & 0.2045 & 0.0000 \\
+w/o missing mask & 0.2065 & +0.0019 \\
+w/o hypergraph branch & 0.2065 & +0.0019 \\
+shared decoder & 0.2224 & +0.0179 \\
+w/o temporal attention & 0.2552 & +0.0506 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+结果表明，完整 MART-HGNN 表现最好。去掉缺失感知和高阶超图分支均带来小幅退化，说明二者对补全任务有稳定但相对有限的贡献。将双解码头改为共享解码头后退化明显，说明形态指标和 POI 分布具有不同预测特性，应分开建模。去掉时序注意力后退化最大，说明年度序列变化是任务二补全的重要信息来源。
+
+消融实验的意义在于说明 MART-HGNN 的性能并非仅来自参数量增加，而是与关键结构设计有关。特别是时序注意力和双解码头对性能影响较大，是本文模型设计中最值得强调的模块。
+
+\ThesisFigure{fig-4-5-ablation.pdf}{组件消融结果图}{图 4-5 建议插入处：组件消融柱状图。建议以完整 MART-HGNN 为基准，用颜色突出去掉时序注意力退化最大。}{fig:fig-4-5-ablation}
+
+\section{关系消融实验}
+
+本文进一步比较完整图、去道路、去地铁和仅地块邻接图四种关系设置。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+图结构设置 & Overall & 相对完整图变化 \\
+\midrule
+去掉道路，保留地铁 & 0.2020 & -0.0026 \\
+完整异构图 & 0.2045 & 0.0000 \\
+仅地块邻接图 & 0.2059 & +0.0014 \\
+去掉地铁，保留道路 & 0.2095 & +0.0049 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+结果显示，去掉道路、保留地铁时效果最好；去掉地铁、保留道路时效果最差。这说明地铁关系在当前任务中更稳定，道路关系可能引入一定噪声。完整异构图仍优于仅地块邻接图，说明交通设施关系总体具有价值，但不同关系贡献并不一致。
+
+这一结果对论文讨论很重要。本文不应简单声称“加入道路和地铁一定更好”，而应更准确地表述为：交通关系具有潜在价值，但其有效性取决于关系构造质量；地铁关系在当前数据中更稳定，道路关系仍需要进一步精细化。
+
+\ThesisFigure{fig-4-6-relation-ablation.pdf}{关系消融结果图}{图 4-6 建议插入处：关系消融柱状图。建议按 Overall 从小到大排序，突出“去道路保留地铁”最好，“去地铁保留道路”最差。}{fig:fig-4-6-relation-ablation}
+
+\section{遮蔽比例鲁棒性实验}
+
+为验证模型在不同缺失强度下的表现，本文将任务二遮蔽比例设置为 10\%、20\%、30\%、40\% 和 50\%。结果如下。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+遮蔽比例 & NN & HTHGN & MART-HGNN \\
+\midrule
+10\% & 0.5320 & 0.3648 & 0.2744 \\
+20\% & 0.5330 & 0.3771 & 0.2763 \\
+30\% & 0.5501 & 0.3878 & 0.2872 \\
+40\% & 0.5736 & 0.4224 & 0.3162 \\
+50\% & 0.5788 & 0.4351 & 0.3273 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+随着遮蔽比例增加，所有模型 Overall 总体上升，说明任务难度随缺失程度增加而增大。MART-HGNN 在所有遮蔽比例下均优于 NN 和 HTHGN，说明其在不同缺失强度下具有较好的鲁棒性。
+
+值得注意的是，MART-HGNN 的误差随遮蔽比例增加而上升，这符合任务难度变化规律。该结果说明模型并非在所有情况下都保持固定性能，而是在更高缺失比例下仍保持相对优势。
+
+\ThesisFigure{fig-4-7-mask-ratio.pdf}{遮蔽比例鲁棒性图}{图 4-7 建议插入处：遮蔽比例鲁棒性折线图。横轴为遮蔽比例，纵轴为 Overall，三条线分别表示 NN、HTHGN、MART-HGNN。}{fig:fig-4-7-mask-ratio}
+
+\section{多 seed 稳定性与复杂度分析}
+
+为降低单次随机划分带来的偶然性，本文进行多 seed 稳定性实验。结果显示，MART-HGNN 在 seed=42、123 和 2026 三组实验中均值最优，Overall 为 0.2464，标准差为 0.0025；HTHGN 均值为 0.3480，标准差为 0.0132；NN 均值为 0.5578，标准差为 0.0100。该结果说明 MART-HGNN 不仅平均表现更好，而且对随机划分更稳定。
+
+\ThesisFigure{fig-4-9-stability.pdf}{多 seed 稳定性图}{图 4-9 补充：多 seed 稳定性实验结果。建议用柱状图 + 误差棒展示 MART-HGNN、HTHGN、NN 三模型在不同种子下的均值与标准差。}{fig:fig-4-9-stability}
+
+\subsection{年度误差分析}
+
+为分析模型在不同年份上的表现差异，本文进一步按年份拆分了任务二的评估结果。数据显示，MART-HGNN 在所有年份上均优于其他模型。值得注意的是，2020 年所有模型的误差均相对较高，可能与该年特殊情况（如 COVID-19 导致的城市活动模式变化）有关。这一现象说明城市空间数据可能受到外部事件的影响，时序模型需要具备应对数据分布变化的能力。
+
+\ThesisFigure{fig-4-10-yearly.pdf}{年度误差分析图}{图 4-10 补充：年度误差分析折线图。横轴为年份，纵轴为 Overall，展示 MART-HGNN、HTHGN、SE-HTGNN、NN 的年度变化。}{fig:fig-4-10-yearly}
+
+模型复杂度方面，MART-HGNN 参数量约为 1.06M，高于其他 baseline。参数量统计如下。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+模型 & 参数量 & 参数量（百万） \\
+\midrule
+NN & 18,836 & 0.0188 \\
+HetGFD & 38,999 & 0.0390 \\
+GeoHG & 150,548 & 0.1505 \\
+HTHGN & 169,268 & 0.1693 \\
+SE-HTGNN & 215,349 & 0.2153 \\
+HHGT & 310,485 & 0.3105 \\
+MART-HGNN & 1,059,669 & 1.0597 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+MART-HGNN 参数量较高，是其需要承认的计算代价。本文通过组件消融和多 seed 实验说明，性能提升不仅来自参数量增加，也与结构设计有关。不过，后续仍应补充训练时间和推理时间统计，以更完整评估模型效率。
+
+\ThesisFigure{fig-4-8-complexity.pdf}{参数量与性能关系图}{图 4-8 建议插入处：参数量与任务二 Overall 对比图。可用散点图，横轴参数量，纵轴 Overall。}{fig:fig-4-8-complexity}
+
+\section{实验结果讨论}
+
+综合实验结果，可以得到三个主要结论。
+
+第一，任务一中 NN 最优，说明当前 2024 年预测协议主要受历史自身特征驱动。图结构没有带来稳定增益，可能是因为地块历史信息已经足够强，也可能是当前图关系构造尚不足以提供额外预测信息。
+
+第二，任务二中 MART-HGNN 最优，说明当目标地块自身属性被遮蔽时，图结构、时序信息和缺失感知机制能够发挥更明显作用。这也解释了为什么任务一和任务二结果不同：任务一被预测地块自身历史特征可见，任务二被预测地块自身信息缺失。
+
+第三，交通关系并非越多越好。地铁关系在当前任务中更稳定，道路关系可能存在噪声。后续应进一步优化道路关系构造，而不是简单增加道路边。
+
+\section{本章小结}
+
+本章从主实验、图结构对比、组件消融、关系消融、遮蔽比例鲁棒性、多 seed 稳定性和复杂度等角度验证本文方法。实验表明，任务一主要由地块历史特征驱动，任务二更能体现异构图结构和时序机制的价值。MART-HGNN 在任务二中表现最优，并且各关键模块具有可解释的性能贡献。

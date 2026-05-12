@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.8.0">
+  <diagram name="图2-5 任务二mask与补全" id="task2_mask">
+    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="title" value="任务二：属性遮蔽与空间补全" style="text;html=1;fontSize=15;fontStyle=1;fillColor=#B56B2A;strokeColor=#7D4A1C;fontColor=#FFFFFF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="840" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 第1步：原始图快照 ===== -->
+        <mxCell id="step1_bg" value="" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="840" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="step1_label" value="Step 1：第 t 年完整图快照（示例）" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#81C784;strokeColor=#4A8C5C;fontColor=#FFFFFF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="240" y="87" width="440" height="28" as="geometry"/>
+        </mxCell>
+        <!-- 地块示意 -->
+        <mxCell id="s1_p1" value="A&#xa;形态✓&#xa;POI✓" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="130" width="70" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_p2" value="B&#xa;形态✓&#xa;POI✓" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="180" y="130" width="70" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_p3" value="C&#xa;形态✓&#xa;POI✓" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="290" y="130" width="70" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_p4" value="D&#xa;形态✓&#xa;POI✓" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="400" y="130" width="70" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_p5" value="E&#xa;形态✓&#xa;POI✓" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="510" y="130" width="70" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_p6" value="F&#xa;形态✓&#xa;POI✓" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="130" width="70" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_metro" value="地铁" style="ellipse;fillColor=#2F7D62;strokeColor=#1A4D3A;html=1;fontSize=9;align=center;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="740" y="120" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_road" value="道路" style="ellipse;fillColor=#B56B2A;strokeColor=#7D4A1C;html=1;fontSize=9;align=center;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="800" y="120" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <!-- 边示意 -->
+        <mxCell id="s1_e1" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#6C8EBF;" edge="1" parent="1"><mxGeometry><mxPoint x="140" y="160" as="sourcePoint"/><mxPoint x="180" y="160" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="s1_e2" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#6C8EBF;" edge="1" parent="1"><mxGeometry><mxPoint x="250" y="160" as="sourcePoint"/><mxPoint x="290" y="160" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="s1_e3" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#6C8EBF;" edge="1" parent="1"><mxGeometry><mxPoint x="360" y="160" as="sourcePoint"/><mxPoint x="400" y="160" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- 箭头 -->
+        <mxCell id="s1_arrow" value="30% 遮蔽" style="endArrow=block;html=1;strokeWidth=3;strokeColor=#B85450;fontColor=#B85450;fontSize=11;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry x="-0.2" width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="460" y="225" as="sourcePoint"/>
+            <mxPoint x="460" y="275" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ===== 第2步：遮蔽后 ===== -->
+        <mxCell id="step2_bg" value="" style="rounded=1;fillColor=#FDEBEA;strokeColor=#B85450;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="840" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="step2_label" value="Step 2：随机遮蔽 30% 地块自身属性（输入特征置零）" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#B85450;strokeColor=#8B3A35;fontColor=#FFFFFF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="160" y="287" width="600" height="28" as="geometry"/>
+        </mxCell>
+        <!-- 图结构关系仍然保留 -->
+        <mxCell id="s2_note" value="图结构关系、邻域节点特征、地铁和道路信息仍可见" style="text;html=1;fontSize=10;fillColor=none;strokeColor=none;align=center;fontColor=#B85450;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="240" y="315" width="440" height="18" as="geometry"/>
+        </mxCell>
+        <!-- B被遮蔽 -->
+        <mxCell id="s2_p1" value="A&#xa;可见" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="70" y="340" width="70" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_p2" value="B&#xa;✕ 遮蔽" style="rounded=1;fillColor=#DDDDDD;strokeColor=#B85450;html=1;fontSize=10;align=center;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="180" y="340" width="70" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_p3" value="C&#xa;可见" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="290" y="340" width="70" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_p4" value="D&#xa;可见" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="400" y="340" width="70" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_p5" value="E&#xa;✕ 遮蔽" style="rounded=1;fillColor=#DDDDDD;strokeColor=#B85450;html=1;fontSize=10;align=center;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="510" y="340" width="70" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_p6" value="F&#xa;可见" style="rounded=1;fillColor=#FFFFFF;strokeColor=#81C784;html=1;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="70" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_metro" value="地铁" style="ellipse;fillColor=#2F7D62;strokeColor=#1A4D3A;html=1;fontSize=9;align=center;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="740" y="348" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_road" value="道路" style="ellipse;fillColor=#B56B2A;strokeColor=#7D4A1C;html=1;fontSize=9;align=center;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="800" y="348" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <!-- 边仍然保留 -->
+        <mxCell id="s2_e1" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#6C8EBF;" edge="1" parent="1"><mxGeometry><mxPoint x="140" y="370" as="sourcePoint"/><mxPoint x="180" y="370" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="s2_e2" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#6C8EBF;" edge="1" parent="1"><mxGeometry><mxPoint x="250" y="370" as="sourcePoint"/><mxPoint x="290" y="370" as="targetPoint"/></mxGeometry></mxCell>
+
+        <!-- 箭头 -->
+        <mxCell id="s2_arrow" value="模型补全" style="endArrow=block;html=1;strokeWidth=3;strokeColor=#2F7D62;fontColor=#2F7D62;fontSize=11;fontStyle=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="460" y="425" as="sourcePoint"/>
+            <mxPoint x="460" y="475" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ===== 第3步：补全结果 ===== -->
+        <mxCell id="step3_bg" value="" style="rounded=1;fillColor=#E8F5E9;strokeColor=#81C784;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="840" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="step3_label" value="Step 3：模型利用邻域关系补全遮蔽地块属性" style="text;html=1;fontSize=12;fontStyle=1;fillColor=#2F7D62;strokeColor=#1A4D3A;fontColor=#FFFFFF;rounded=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="220" y="487" width="480" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3_p2" value="B 补全✓&#xa;形态✓ POI✓" style="rounded=1;fillColor=#E8F5E9;strokeColor=#2F7D62;html=1;fontSize=10;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="520" width="100" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3_p5" value="E 补全✓&#xa;形态✓ POI✓" style="rounded=1;fillColor=#E8F5E9;strokeColor=#2F7D62;html=1;fontSize=10;align=center;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="520" width="100" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- 底部说明 -->
+        <mxCell id="note" value="MART-HGNN 通过缺失感知模块识别遮蔽节点，利用关系自适应融合 + 超图分支 + 时序注意力完成补全" style="text;html=1;fontSize=10;fillColor=#FFF9E6;strokeColor=#D6B656;rounded=1;align=center;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="100" y="570" width="720" height="24" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

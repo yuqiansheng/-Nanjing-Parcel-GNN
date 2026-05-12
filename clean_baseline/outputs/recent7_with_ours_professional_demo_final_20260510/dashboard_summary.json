@@ -1,0 +1,121 @@
+{
+  "title": "南京地块形态与功能预测展示系统",
+  "task1": {
+    "name": "任务一：基于 2015-2023 历史信息预测 2024 形态与功能",
+    "best_model": "多层感知机",
+    "best_score": 0.1571786142885685
+  },
+  "task2": {
+    "name": "任务二：基于相邻地块信息完成属性与 POI 补全",
+    "best_model": "MART-HGNN (ours)",
+    "best_score": 0.2030991528183222
+  },
+  "data_stats": {
+    "block_nodes": 3065,
+    "metro_nodes_2024": 36,
+    "road_nodes_2024": 754,
+    "history_years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "target_year": 2024,
+    "poi_types": [
+      "交通设施服务",
+      "住宿服务",
+      "体育休闲服务",
+      "公司企业",
+      "医疗保健服务",
+      "商务住宅",
+      "政府机构及社会团体",
+      "机动车服务",
+      "生活服务",
+      "科教文化服务",
+      "购物服务",
+      "金融保险服务",
+      "风景名胜",
+      "餐饮服务"
+    ],
+    "graph_variant": "完整异构图"
+  },
+  "experiment": {
+    "output_subdir": "recent7_with_ours_professional_demo_final_20260510",
+    "use_metro": true,
+    "use_road": true,
+    "task1_epochs": 100,
+    "task2_epochs": 80,
+    "task1_patience": 20,
+    "task2_patience": 15
+  },
+  "models": [
+    {
+      "key": "NN",
+      "name": "多层感知机",
+      "family": "MLP",
+      "note": "无图结构对照基线，只依赖节点自身特征。",
+      "source": "GNN-land-use",
+      "mode": "classic",
+      "paper_url": ""
+    },
+    {
+      "key": "GeoHG",
+      "name": "GeoHG (adapted)",
+      "family": "Recent Heterogeneous GNN",
+      "note": "Adapted from the GeoHG line of work for space-aware heterogeneous graphs. It fits this project because the task graph mixes block-block adjacency with transport-to-block relations and predicts block-level urban indicators.",
+      "source": "GeoHG / SIGSPATIAL 2025",
+      "mode": "hetero_static",
+      "paper_url": "https://arxiv.org/abs/2405.14135"
+    },
+    {
+      "key": "HetGFD",
+      "name": "HetGFD (adapted)",
+      "family": "Recent Heterogeneous Diffusion",
+      "note": "Adapted from relation-aware diffusion for heterogeneous graphs with partially observed features. It is especially suitable for task 2 because block features are intentionally masked and must be recovered from relational context.",
+      "source": "HetGFD / ICLR 2025",
+      "mode": "hetero_static",
+      "paper_url": "https://openreview.net/forum?id=TPYwwqF0bv"
+    },
+    {
+      "key": "SEHTGNN",
+      "name": "SE-HTGNN (adapted)",
+      "family": "Recent Heterogeneous Temporal GNN",
+      "note": "Adapted from simple and efficient heterogeneous temporal GNNs. It is suitable because this project has yearly graph snapshots and multiple relation types, so both temporal evolution and heterogeneous structure matter.",
+      "source": "SE-HTGNN / NeurIPS 2025",
+      "mode": "hetero_temporal",
+      "paper_url": "https://openreview.net/forum?id=FOkbHmaW0I"
+    },
+    {
+      "key": "HHGT",
+      "name": "HHGT (adapted)",
+      "family": "Recent Heterogeneous Graph Transformer",
+      "note": "Adapted from hierarchical heterogeneous graph transformers. It is suitable because this project contains multiple relation types, and a transformer-style relation encoder is a stronger modern baseline than older relational GNNs.",
+      "source": "HHGT / arXiv 2024",
+      "mode": "hetero_static",
+      "paper_url": "https://arxiv.org/abs/2407.13158"
+    },
+    {
+      "key": "HTHGN",
+      "name": "HTHGN (adapted)",
+      "family": "Recent Heterogeneous Temporal Hypergraph GNN",
+      "note": "Adapted from heterogeneous temporal hypergraph neural networks. It is suitable because the project has yearly snapshots and potentially higher-order spatial interactions beyond simple pairwise block adjacency.",
+      "source": "HTHGN / IJCAI 2025",
+      "mode": "hetero_temporal_hypergraph",
+      "paper_url": "https://www.ijcai.org/proceedings/2025/347"
+    },
+    {
+      "key": "MARTHGNN",
+      "name": "MART-HGNN (ours)",
+      "family": "Thesis Candidate Model",
+      "note": "A missingness-aware adaptive relation-temporal hypergraph GNN tailored to this project. It extends the HTHGN line with explicit missing-feature awareness, adaptive fusion between relation-level and higher-order spatial context, temporal attention over yearly snapshots, and task-specific morphology/POI decoders.",
+      "source": "Ours / thesis prototype",
+      "mode": "hetero_temporal_hypergraph",
+      "paper_url": ""
+    }
+  ]
+}
